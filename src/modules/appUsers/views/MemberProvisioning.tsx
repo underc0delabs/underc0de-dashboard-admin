@@ -112,7 +112,7 @@ export default function MemberProvisioning() {
     if (!parsed.success) {
       notifications.show({
         title: "Datos incompletos",
-        message: parsed.error.errors.map((e) => e.message).join(", "),
+        message: parsed.error.issues.map((e) => e.message).join(", "),
         color: "red",
       });
       return;
@@ -162,7 +162,7 @@ export default function MemberProvisioning() {
     if (!parsed.success) {
       notifications.show({
         title: "Foro",
-        message: parsed.error.errors.map((e) => e.message).join(", "),
+        message: parsed.error.issues.map((e) => e.message).join(", "),
         color: "red",
       });
       return;
@@ -199,7 +199,7 @@ export default function MemberProvisioning() {
     if (!parsed.success) {
       notifications.show({
         title: "Mercado Pago",
-        message: parsed.error.errors.map((e) => e.message).join(", "),
+        message: parsed.error.issues.map((e) => e.message).join(", "),
         color: "red",
       });
       return;
