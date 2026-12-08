@@ -1,32 +1,18 @@
 import { DependencyManager } from "@/app.imports";
-import { HttpGetNotificationGateway } from "./infrastructure/gateways/HttpGetNotificationGateway";
 import { IHttpClient } from "../httpClient/interfaces";
-import { HttpCreateNotificationGateway } from "./infrastructure/gateways/HttpCreateNotificationGateway";
-import { HttpDeleteNotificationGateway } from "./infrastructure/gateways/HttpDeleteNotificationGateway";
-import { HttpUpdateNotificationGateway } from "./infrastructure/gateways/HttpUpdateNotificationGateway";
+import { HttpGetNotificationGateway } from "./infrastructure/gateways/HttpGetNotificationGateway";
+import { HttpSendNotificationGateway } from "./infrastructure/gateways/HttpSendNotificationGateway";
 import { getNotificationAction } from "./core/actions/getNotificationAction";
-import { createNotificationAction } from "./core/actions/createNotificationAction";
-import { updateNotificationAction } from "./core/actions/updateNotificationAction";
-import { deleteNotificationAction } from "./core/actions/deleteNotificationAction";
+import { sendNotificationAction } from "./core/actions/sendNotificationAction";
 
 export const notificationsModuleInitialize = (dependencyManager: DependencyManager) => {
-  const getNotificationGateway = HttpGetNotificationGateway(dependencyManager.resolve("httpClient") as IHttpClient);
-  const createNotificationGateway = HttpCreateNotificationGateway(dependencyManager.resolve("httpClient") as IHttpClient);
-  const updateNotificationGateway = HttpUpdateNotificationGateway(
-    dependencyManager.resolve("httpClient") as IHttpClient
+  const httpClient = dependencyManager.resolve("httpClient") as IHttpClient;
+  dependencyManager.register(
+    "getNotificationAction",
+    getNotificationAction(HttpGetNotificationGateway(httpClient))
   );
-  const deleteNotificationGateway = HttpDeleteNotificationGateway(
-    dependencyManager.resolve("httpClient") as IHttpClient
+  dependencyManager.register(
+    "sendNotificationAction",
+    sendNotificationAction(HttpSendNotificationGateway(httpClient))
   );
-
-  const getNotificationActionResult = getNotificationAction(getNotificationGateway);
-  const createNotificationActionResult = createNotificationAction(createNotificationGateway);
-  const updateNotificationActionResult = updateNotificationAction(updateNotificationGateway);
-  const deleteNotificationActionResult = deleteNotificationAction(deleteNotificationGateway);
-
-  dependencyManager.register("getNotificationAction", getNotificationActionResult);
-  dependencyManager.register("createNotificationAction", createNotificationActionResult);
-  dependencyManager.register("updateNotificationAction", updateNotificationActionResult);
-  dependencyManager.register("deleteNotificationAction", deleteNotificationActionResult);
 };
-

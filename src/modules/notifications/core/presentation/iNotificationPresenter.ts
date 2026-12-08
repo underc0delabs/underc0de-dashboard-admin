@@ -1,9 +1,6 @@
-import { INotification } from "../entities/iNotification";
+import { ISendNotificationInput } from "../entities/iNotification";
 
 export interface INotificationPresenter {
-  getNotifications(): void;
-  createNotification(notification: Partial<INotification>): void;
-  updateNotification(id: string, notification: Partial<INotification>): void;
-  deleteNotification(id: string): void;
+  getNotifications(page: number, pageCount: number): void;
+  sendNotification(input: ISendNotificationInput): void;
 }
-

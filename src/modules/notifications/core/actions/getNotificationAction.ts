@@ -1,21 +1,16 @@
-import { INotification } from "../entities/iNotification";
+import { INotificationPage } from "../entities/iNotification";
 import { IGetNotificationGateway } from "../gateways/iGetNotificationGateway";
 
 export interface IGetNotificationAction {
-  execute(): Promise<INotification[]>;
+  execute(page: number, pageCount: number): Promise<INotificationPage>;
 }
 
 export const getNotificationAction = (
   getNotificationGateway: IGetNotificationGateway
 ): IGetNotificationAction => {
   return {
-    execute: async () => {
-      try {
-        return await getNotificationGateway.getNotifications();
-      } catch (error) {
-        return Promise.reject(error);
-      }
+    execute: async (page: number, pageCount: number) => {
+      return await getNotificationGateway.getNotifications(page, pageCount);
     },
   };
 };
-
