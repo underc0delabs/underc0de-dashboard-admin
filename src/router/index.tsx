@@ -5,6 +5,7 @@ import { RoleBasedRoute } from "./RoleBasedRoute";
 import { MainLayout } from "@/components/layout/MainLayout";
 import Login from "@/modules/login/views/Login";
 import Dashboard from "@/modules/dashboard/views/Dashboard";
+import Metrics from "@/modules/dashboard/views/Metrics";
 import Users from "@/modules/appUsers/views/Users";
 import MemberProvisioning from "@/modules/appUsers/views/MemberProvisioning";
 import Commerces from "@/modules/commerces/views/Commerces";
@@ -38,6 +39,14 @@ const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <Dashboard /> },
+      {
+        path: routes.metrics,
+        element: (
+          <RoleBasedRoute allowedRoles={[RolesEnum.ADMIN_ROLE]}>
+            <Metrics />
+          </RoleBasedRoute>
+        ),
+      },
       { 
         path: routes.users, 
         element: (

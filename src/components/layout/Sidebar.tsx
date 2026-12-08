@@ -10,6 +10,7 @@ import {
 } from "@mantine/core";
 import {
   IconDashboard,
+  IconChartBar,
   IconUsers,
   IconUserPlus,
   IconBuildingStore,
@@ -50,6 +51,12 @@ const underc0deNavItems: NavItem[] = [
     label: "Dashboard",
     path: routes.dashboard,
     roles: ["admin", "editor"],
+  },
+  {
+    icon: IconChartBar,
+    label: "Métricas",
+    path: routes.metrics,
+    roles: ["admin"],
   },
   {
     icon: IconUsers,
