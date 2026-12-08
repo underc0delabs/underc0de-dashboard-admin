@@ -1,5 +1,6 @@
 export const routes = {
   dashboard: "",
+  metrics: "metrics",
   users: "users",
   /** Alta administrativa app + foro + MP (solo admin en router). */
   userMemberProvision: "users/member-provisioning",
