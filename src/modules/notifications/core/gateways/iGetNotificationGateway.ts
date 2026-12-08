@@ -1,6 +1,6 @@
-import { INotification } from "../entities/iNotification";
+import { INotificationPage } from "../entities/iNotification";
 
 export interface IGetNotificationGateway {
-  getNotifications(): Promise<INotification[]>;
+  /** page desde 0. */
+  getNotifications(page: number, pageCount: number): Promise<INotificationPage>;
 }
-
